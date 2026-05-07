@@ -1,0 +1,19 @@
+<view class="page-pad gap-3">
+  <view class="card">
+    <view class="title-md">请帮 TA 选最好看的一套</view>
+    <view class="text-secondary mt-8">点击你心仪的那一套即可投票</view>
+  </view>
+  <view
+    wx:for="{{plans}}"
+    wx:key="id"
+    class="card vote-card"
+    data-id="{{item.id}}"
+    bindtap="onVote"
+  >
+    <image class="cover" src="{{item.image}}" mode="aspectFill" />
+    <view class="row-between mt-8">
+      <text class="title-sm">{{item.name}}</text>
+      <text class="text-tertiary">点我投票</text>
+    </view>
+  </view>
+</view>

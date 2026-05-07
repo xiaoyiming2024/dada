@@ -1,0 +1,34 @@
+<view class="page-pad gap-3">
+  <view class="status-card">
+    <view class="title-md">{{member.isActive ? '会员有效中' : '尚未开通会员'}}</view>
+    <view class="text-secondary mt-8" wx:if="{{member.isActive}}">到期时间：{{member.expiresAtLabel}}</view>
+    <view class="text-secondary mt-8" wx:else>开通会员享无限穿搭生成 + 去广告 + 优先体验新功能</view>
+  </view>
+
+  <view class="card plan {{selected === item.key ? 'active' : ''}}"
+        wx:for="{{plans}}" wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onSelect">
+    <view class="row-between">
+      <view>
+        <view class="title-md">{{item.title}}</view>
+        <view class="text-secondary">{{item.desc}}</view>
+      </view>
+      <view>
+        <text class="price">¥{{item.price}}</text>
+        <text class="price-sub">/{{item.unit}}</text>
+      </view>
+    </view>
+    <view class="benefits">
+      <view wx:for="{{item.benefits}}" wx:for-item="b" wx:key="*this" class="benefit">✓ {{b}}</view>
+    </view>
+  </view>
+
+  <view class="btn btn-primary" bindtap="onSubscribe">
+    {{member.isActive ? '续费会员' : '立即开通'}}
+  </view>
+
+  <view class="text-tertiary" style="text-align:center; margin-top:24rpx;">
+    支付遵守微信支付规范 · MVP 仅模拟订阅，不会真实扣款
+  </view>
+</view>

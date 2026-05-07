@@ -1,0 +1,99 @@
+<view class="result" wx:if="{{outfit}}">
+  <!-- 顶部 Tab -->
+  <view class="plans-tab">
+    <view
+      wx:for="{{outfit.plans}}"
+      wx:key="id"
+      class="plans-tab-item {{currentIdx === index ? 'active' : ''}}"
+      data-idx="{{index}}"
+      bindtap="onSwitchPlan"
+    >
+      <text class="tab-name">方案{{ABC[index]}}</text>
+      <text class="tab-sub">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 主图 -->
+  <view class="hero-img">
+    <image src="{{currentPlan.imageUrl}}" mode="aspectFill" class="cover" />
+    <view class="ai-watermark">AI 生成 · 仅供参考</view>
+    <view class="hero-tag-row">
+      <view class="tag" wx:for="{{currentPlan.styleTags}}" wx:key="*this">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 推荐理由 -->
+  <view class="card">
+    <view class="row-between">
+      <text class="title-md">{{currentPlan.name}}</text>
+      <text class="text-tertiary">适配度 {{currentPlan.suitabilityPercent}}%</text>
+    </view>
+    <view class="text-secondary mt-8">{{currentPlan.reason}}</view>
+    <view class="text-tertiary mt-8">配色：{{currentPlan.colorScheme}}</view>
+  </view>
+
+  <!-- 单品拆解 -->
+  <view class="card">
+    <view class="title-md">单品拆解</view>
+    <view class="item-list">
+      <view
+        wx:for="{{itemList}}"
+        wx:key="key"
+        class="item-row"
+        data-keyword="{{item.keyword}}"
+        data-color="{{item.color}}"
+        bindtap="onSearchItem"
+      >
+        <view class="item-cat">{{item.label}}</view>
+        <view class="item-info">
+          <view class="item-desc">{{item.description}}</view>
+          <view class="text-tertiary">{{item.color}}{{item.material ? ' · ' + item.material : ''}}</view>
+        </view>
+        <text class="item-arrow">买同款 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 同款推荐区 -->
+  <view class="card" wx:if="{{products.length}}">
+    <view class="row-between">
+      <text class="title-md">同款推荐</text>
+      <text class="text-tertiary">退货率/评分均经过筛选</text>
+    </view>
+    <scroll-view scroll-x class="product-scroll">
+      <view
+        wx:for="{{products}}"
+        wx:key="externalId"
+        class="product-item"
+        data-url="{{item.detailUrl}}"
+        bindtap="onOpenProduct"
+      >
+        <image class="product-img" src="{{item.imageUrl}}" mode="aspectFill" />
+        <view class="product-title">{{item.title}}</view>
+        <view class="row-between mt-8">
+          <text class="text-warn">¥{{item.price}}</text>
+          <text class="text-tertiary">{{item.platformLabel}}</text>
+        </view>
+        <view class="text-tertiary">月销 {{item.monthlySales}} · ⭐{{item.rating}} · 退货率 {{item.returnRatePercent}}%</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-bar">
+    <view class="row gap-16">
+      <view class="btn btn-line flex-1" bindtap="onShareVote">闺蜜投票</view>
+      <view class="btn btn-line flex-1" bindtap="onSavePoster">生成海报</view>
+    </view>
+    <view class="row gap-16 mt-16">
+      <view class="btn btn-ghost flex-1" bindtap="onSave">{{outfit.saved ? '已保存到日历' : '保存到日历'}}</view>
+      <view class="btn btn-primary flex-1" bindtap="onSearchAll">买同款</view>
+    </view>
+  </view>
+</view>
+
+<view class="loading-screen" wx:if="{{!outfit}}">
+  <view class="skeleton" style="height: 80rpx; margin: 32rpx;"></view>
+  <view class="skeleton" style="height: 600rpx; margin: 32rpx;"></view>
+  <view class="skeleton" style="height: 200rpx; margin: 32rpx;"></view>
+</view>

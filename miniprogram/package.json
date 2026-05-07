@@ -1,0 +1,11 @@
+{
+  "name": "dada-miniprogram",
+  "version": "1.0.0",
+  "description": "搭搭AI 微信小程序",
+  "private": true,
+  "dependencies": {
+    "@vant/weapp": "^1.11.7",
+    "mobx-miniprogram": "^4.13.2",
+    "mobx-miniprogram-bindings": "^4.13.2"
+  }
+}

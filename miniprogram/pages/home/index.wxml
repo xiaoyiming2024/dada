@@ -1,0 +1,56 @@
+<view class="home">
+  <view class="hero">
+    <view class="hero-greeting">{{greeting}}{{user.nickname || '美女'}}</view>
+    <view class="hero-slogan">今天穿什么？问搭搭AI</view>
+    <view class="hero-weather" wx:if="{{weather}}">
+      <text>📍 {{weather.city}} · {{weather.temp}}°C · {{weather.condition}}</text>
+    </view>
+  </view>
+
+  <view class="cta-card">
+    <view class="cta-card-title">10 秒生成 3 套穿搭</view>
+    <view class="cta-card-desc">选择场景 → 上传照片（可选）→ 立即获得</view>
+    <view class="btn btn-primary cta-btn" bindtap="onStart">
+      生成今天的穿搭
+    </view>
+    <view class="quick-scenes">
+      <view
+        wx:for="{{scenes}}"
+        wx:key="key"
+        class="quick-scene"
+        data-scene="{{item.key}}"
+        bindtap="onQuickScene"
+      >
+        <text class="quick-emoji">{{item.emoji}}</text>
+        <text class="quick-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="row-between section-head">
+      <text class="title-md">最近生成</text>
+      <text class="text-tertiary" bindtap="onMore">查看全部 ›</text>
+    </view>
+
+    <view class="empty" wx:if="{{recent.length === 0 && !loading}}">
+      <text class="text-tertiary">还没有生成过穿搭，点击上方按钮试试吧</text>
+    </view>
+
+    <view class="recent-grid">
+      <view
+        wx:for="{{recent}}"
+        wx:key="id"
+        class="recent-item"
+        data-id="{{item.id}}"
+        bindtap="onOpenOutfit"
+      >
+        <image class="recent-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="recent-meta">
+          <text class="tag">{{item.sceneLabel}}</text>
+          <text class="text-tertiary">{{item.dateLabel}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

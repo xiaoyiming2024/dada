@@ -1,0 +1,5 @@
+.empty { padding: 56rpx; text-align: center; }
+.grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.cell { width: 48%; background: #fff; border-radius: 16rpx; overflow: hidden; margin-bottom: 24rpx; }
+.cover { width: 100%; height: 360rpx; background: #ddd; }
+.meta { padding: 16rpx; }

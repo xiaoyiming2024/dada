@@ -1,0 +1,21 @@
+<view class="page-pad">
+  <view class="card entry-list">
+    <view class="entry-row" bindtap="onProfile">
+      <text>修改个人信息</text>
+      <text class="text-tertiary">›</text>
+    </view>
+    <view class="entry-row" bindtap="onClearCache">
+      <text>清除本地缓存</text>
+      <text class="text-tertiary">›</text>
+    </view>
+    <view class="entry-row" bindtap="onExportData">
+      <text>导出我的数据（合规）</text>
+      <text class="text-tertiary">›</text>
+    </view>
+    <view class="entry-row" bindtap="onLogout">
+      <text class="text-warn">退出登录</text>
+      <text class="text-tertiary">›</text>
+    </view>
+  </view>
+  <view class="version-tip">搭搭AI v{{version}}</view>
+</view>

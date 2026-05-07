@@ -1,0 +1,5 @@
+<view class="page-pad" style="padding-top: 120rpx;">
+  <view class="title-lg" style="text-align: center;">欢迎来到搭搭AI</view>
+  <view class="text-secondary" style="text-align: center; margin-top: 16rpx;">10 秒生成 3 套穿搭方案</view>
+  <button class="btn btn-primary" style="margin-top: 64rpx;" bindtap="onLogin">微信一键登录</button>
+</view>

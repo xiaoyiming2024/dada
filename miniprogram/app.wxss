@@ -1,0 +1,104 @@
+/* 设计系统：完全对齐 PRD 第八章 */
+
+page {
+  --color-primary: #E8C4C4;
+  --color-primary-dark: #D8A8A8;
+  --color-primary-light: #FBEFEF;
+  --color-bg: #F5F5F5;
+  --color-card: #FFFFFF;
+  --color-line: #E0E0E0;
+  --color-text: #2A2A2A;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-warn: #FF6B6B;
+  --color-success: #4CAF50;
+
+  --radius-sm: 4rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+
+  --space-1: 8rpx;
+  --space-2: 16rpx;
+  --space-3: 24rpx;
+  --space-4: 32rpx;
+  --space-5: 48rpx;
+
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+}
+
+view, text { box-sizing: border-box; }
+
+.page-pad { padding: var(--space-3); }
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+.row { display: flex; align-items: center; }
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+.col { display: flex; flex-direction: column; }
+.flex-1 { flex: 1; }
+.gap-2 > * + * { margin-top: var(--space-2); }
+.gap-3 > * + * { margin-top: var(--space-3); }
+
+.title-lg { font-size: 36rpx; font-weight: 700; color: var(--color-text); }
+.title-md { font-size: 32rpx; font-weight: 600; color: var(--color-text); }
+.title-sm { font-size: 28rpx; font-weight: 600; color: var(--color-text); }
+.text-secondary { color: var(--color-text-secondary); font-size: 26rpx; }
+.text-tertiary { color: var(--color-text-tertiary); font-size: 24rpx; }
+.text-primary { color: var(--color-primary-dark); }
+.text-warn { color: var(--color-warn); }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 6rpx 20rpx rgba(232, 196, 196, 0.5);
+}
+.btn-primary:active { background: var(--color-primary-dark); }
+.btn-ghost { background: var(--color-primary-light); color: var(--color-primary-dark); }
+.btn-line {
+  background: transparent;
+  border: 2rpx solid var(--color-line);
+  color: var(--color-text-secondary);
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 24rpx;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 22rpx;
+  margin-right: 8rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--color-line);
+  margin: var(--space-3) 0;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #efefef 25%, #f7f7f7 37%, #efefef 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}

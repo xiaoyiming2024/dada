@@ -1,0 +1,8 @@
+.entry-list { padding: 0 24rpx; }
+.entry-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid var(--color-line);
+}
+.entry-row:last-child { border-bottom: none; }
+.version-tip { text-align: center; color: var(--color-text-tertiary); margin-top: 32rpx; font-size: 22rpx; }

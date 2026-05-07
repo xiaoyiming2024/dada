@@ -1,0 +1,116 @@
+<view class="generate page-pad">
+  <!-- 步骤指示器 -->
+  <view class="stepper">
+    <view class="step {{step >= 1 ? 'active' : ''}}">
+      <view class="step-dot">1</view>
+      <view class="step-label">选场景</view>
+    </view>
+    <view class="step-line {{step >= 2 ? 'active' : ''}}"></view>
+    <view class="step {{step >= 2 ? 'active' : ''}}">
+      <view class="step-dot">2</view>
+      <view class="step-label">上传照片</view>
+    </view>
+    <view class="step-line {{step >= 3 ? 'active' : ''}}"></view>
+    <view class="step {{step >= 3 ? 'active' : ''}}">
+      <view class="step-dot">3</view>
+      <view class="step-label">确认生成</view>
+    </view>
+  </view>
+
+  <!-- Step 1: 场景选择 -->
+  <view class="card" wx:if="{{step === 1}}">
+    <view class="title-md">选择今天的场景</view>
+    <view class="text-secondary">不同场景对应不同搭配逻辑</view>
+
+    <view class="scene-grid">
+      <view
+        wx:for="{{scenes}}"
+        wx:key="key"
+        class="scene-item {{draft.scene === item.key ? 'selected' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSelectScene"
+      >
+        <text class="scene-emoji">{{item.emoji}}</text>
+        <text class="scene-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="btn btn-primary mt-32" bindtap="onNext1">下一步</view>
+  </view>
+
+  <!-- Step 2: 照片上传 -->
+  <view class="card" wx:if="{{step === 2}}">
+    <view class="title-md">上传一张全身照（可选）</view>
+    <view class="text-secondary">用于个性化身材分析。也可直接选择身材类型。</view>
+
+    <view class="upload-area" bindtap="onChooseImage" wx:if="{{!draft.photoUrl}}">
+      <text class="upload-plus">＋</text>
+      <text class="upload-tip">点击上传 / 拍摄</text>
+    </view>
+    <view class="upload-area filled" wx:if="{{draft.photoUrl}}">
+      <image class="upload-preview" src="{{draft.photoUrl}}" mode="aspectFill" />
+      <view class="upload-overlay" bindtap="onChooseImage">重新上传</view>
+    </view>
+
+    <view class="auth-tip" wx:if="{{showAuth}}">
+      <view class="title-sm">📜 照片授权与隐私</view>
+      <view class="auth-line">用途：{{privacy.photoUsage}}</view>
+      <view class="auth-line">存储：{{privacy.photoStorage}}</view>
+      <view class="auth-line">边界：{{privacy.photoBoundary}}</view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="title-sm">不上传照片？直接选择身材类型</view>
+    <view class="body-grid">
+      <view
+        wx:for="{{bodyTypes}}"
+        wx:key="key"
+        class="body-item {{draft.bodyType === item.key ? 'selected' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSelectBody"
+      >
+        <text class="body-name">{{item.key}}</text>
+        <text class="body-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <view class="row gap-16 mt-32">
+      <view class="btn btn-line flex-1" bindtap="onPrev">上一步</view>
+      <view class="btn btn-primary flex-1" bindtap="onNext2">下一步</view>
+    </view>
+  </view>
+
+  <!-- Step 3: 确认 -->
+  <view class="card" wx:if="{{step === 3}}">
+    <view class="title-md">确认生成</view>
+    <view class="confirm-row">
+      <text class="confirm-key">场景</text>
+      <text class="confirm-val">{{sceneLabel}}</text>
+    </view>
+    <view class="confirm-row">
+      <text class="confirm-key">身材</text>
+      <text class="confirm-val">{{draft.bodyType || '将由 AI 分析'}}</text>
+    </view>
+    <view class="confirm-row">
+      <text class="confirm-key">照片</text>
+      <text class="confirm-val">{{draft.photoUrl ? '已上传' : '未上传（使用默认模型）'}}</text>
+    </view>
+    <view class="confirm-row">
+      <text class="confirm-key">天气</text>
+      <text class="confirm-val">{{weather.city}} {{weather.temp}}°C {{weather.condition}}</text>
+    </view>
+
+    <view class="row gap-16 mt-32">
+      <view class="btn btn-line flex-1" bindtap="onPrev">返回修改</view>
+      <view class="btn btn-primary flex-1 {{generating ? 'disabled' : ''}}" bindtap="onGenerate">
+        {{generating ? 'AI 生成中...' : '开始生成'}}
+      </view>
+    </view>
+
+    <view class="generating-tip" wx:if="{{generating}}">
+      <view class="skeleton" style="height: 80rpx;"></view>
+      <view class="text-tertiary mt-8">正在调用豆包Vision分析身材 → 规划方案 → 生成图片，预计 5 秒...</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,20 @@
+<view class="page-pad">
+  <view class="empty card" wx:if="{{!list.length}}">
+    <text class="text-tertiary">还没有收藏的穿搭，去结果页点个心吧</text>
+  </view>
+  <view class="grid">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="cell"
+      data-id="{{item.id}}"
+      bindtap="onOpen"
+    >
+      <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="meta row-between">
+        <text class="tag">{{item.scene}}</text>
+        <text class="text-tertiary">{{item.savedDate || ''}}</text>
+      </view>
+    </view>
+  </view>
+</view>

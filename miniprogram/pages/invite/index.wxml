@@ -1,0 +1,8 @@
+<view class="page-pad">
+  <view class="card hero">
+    <view class="title-lg">邀请好友 · 双方各得 3 次</view>
+    <view class="text-secondary mt-8">每次成功邀请好友注册并完成首次穿搭生成，双方各获得 3 次免费高级生成额度。</view>
+  </view>
+  <button class="btn btn-primary" open-type="share" data-source="invite">点我邀请闺蜜</button>
+  <view class="text-tertiary" style="margin-top: 24rpx;">分享内容遵守微信运营规范，禁止任何诱导性文案。</view>
+</view>

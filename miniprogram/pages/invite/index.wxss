@@ -1,0 +1,3 @@
+.hero { background: linear-gradient(135deg, #FBEFEF, #FFE3E3); padding: 48rpx; }
+.mt-8 { margin-top: 16rpx; }
+.btn { margin-top: 32rpx; }

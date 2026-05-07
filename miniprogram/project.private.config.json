@@ -1,0 +1,8 @@
+{
+  "description": "本地开发配置（不进行版本控制）",
+  "setting": {
+    "compileHotReLoad": true,
+    "urlCheck": false
+  },
+  "projectname": "dada-ai"
+}

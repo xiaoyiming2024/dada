@@ -1,0 +1,33 @@
+<view class="page-pad gap-3">
+  <view class="card">
+    <view class="title-md">📜 我们如何处理你的数据</view>
+    <view class="text-secondary mt-8">本页摘要遵循 PRD 第七章合规方案。</view>
+  </view>
+
+  <view class="card">
+    <view class="title-sm">基本信息</view>
+    <view class="text-secondary mt-8">微信昵称、头像 — 微信授权获取，最小必要原则。</view>
+  </view>
+  <view class="card">
+    <view class="title-sm">身材数据</view>
+    <view class="text-secondary mt-8">身高 / 体重 / 身材类型 — 用户主动填写或上传照片分析，可在「设置」中修改 / 删除。</view>
+  </view>
+  <view class="card">
+    <view class="title-sm">照片数据（高敏感 · 单独同意）</view>
+    <view class="text-secondary mt-8">仅用于 AI 分析身材特征，生成个性化穿搭。</view>
+    <view class="text-secondary mt-8">加密存储（AES-256），30 天后自动删除。</view>
+    <view class="text-secondary mt-8">不会用于：训练 AI 模型 / 分享给第三方 / 广告推荐。</view>
+  </view>
+  <view class="card">
+    <view class="title-sm">AI 生成内容</view>
+    <view class="text-secondary mt-8">所有 AI 图像右下角自动标注「AI 生成」水印。算法已在国家网信办完成备案。</view>
+  </view>
+  <view class="card">
+    <view class="title-sm">你的权利</view>
+    <view class="text-secondary mt-8">查看 · 修改 · 删除 · 导出 — 在「设置」中均可操作。</view>
+  </view>
+  <view class="card">
+    <view class="title-sm">联系我们</view>
+    <view class="text-secondary mt-8">邮箱：privacy@dada-ai.example</view>
+  </view>
+</view>
